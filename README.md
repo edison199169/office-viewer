@@ -28,7 +28,7 @@ pnpm add https://github.com/edison199169/office-viewer/releases/download/<tag>/o
 
 - **30+ 扩展名、18 类格式**：Word / Excel / PowerPoint / PDF / EPUB / 图片 / 视频 / 音频 / PSD / XMind / Parquet / 字体 / ICNS / 压缩包 / Markdown / HTML / HTTP / Java class。
 - **Excel 排版与真 Excel 对齐**：列宽按最大数字宽度(MDW)换算、行距按中西文字体分别取值、换行与文字溢出规则同 Excel、主题字体解析为具体字体名、行高按换行自动增高。
-- **可编辑**：Word、Excel、Markdown 三类支持编辑，并各自提供导出/保存。
+- **可编辑**：Word、Excel、Markdown、XMind 四类支持编辑，并各自提供导出/保存。
 - **统一 Office 观感**：工具栏、工作区、状态栏共用同一套外壳样式；样式表随渲染器注入，**不要求宿主额外引入 CSS**，也不会污染宿主页面。
 - **按需加载**：每个格式一个动态 chunk，未打开的格式不会进首屏包体。
 
@@ -51,7 +51,7 @@ pnpm add https://github.com/edison199169/office-viewer/releases/download/<tag>/o
 | 音频         | `.mp3` `.wav` `.ogg` `.oga` `.opus` `.flac` `.m4a` `.aac`                               | HTML5 `<audio>`                                         | ❌             |
 | 音频         | `.aif` `.aiff`                                                                                      | 自解析 AIFF/AIFC 并转 WAV 后播放（Chrome 无 AIFF 解码器） | ❌             |
 | PSD          | `.psd`                                                                                                | ag-psd                                                    | ❌             |
-| XMind        | `.xmind`                                                                                              | mind-elixir + import-xmind                                | ❌             |
+| XMind        | `.xmind`                                                                                              | mind-elixir + import-xmind                                | ✅             |
 | Parquet      | `.parquet`                                                                                            | hyparquet                                                 | ❌             |
 | 字体         | `.ttf` `.otf` `.woff`                                                                             | opentype.js                                               | ❌             |
 | 字体         | `.woff2`                                                                                              | 浏览器原生 FontFace（渲染样张）                           | ❌             |
@@ -433,7 +433,7 @@ handle.destroy();
 | `source`       | `string \| ArrayBuffer \| Uint8Array \| Blob`      | 文档来源，URL 会被自动 fetch                      |
 | `fileName`     | `string`                                        | 用于类型识别与下载命名                            |
 | `type`         | `PreviewType`                                   | 强制指定类型，跳过扩展名识别                      |
-| `readOnly`     | `boolean`                                       | 只读模式；`false` 时 Word/Excel/Markdown 可编辑 |
+| `readOnly`     | `boolean`                                       | 只读模式；`false` 时 Word/Excel/Markdown/XMind 可编辑 |
 | `zoom`         | `number`                                        | 初始缩放                                          |
 | `theme`        | `'light' \| 'dark'`                              | 主题                                              |
 | `pdfWorkerSrc` | `string`                                        | 自定义 pdf.js worker 地址（默认用打包进来的）     |
