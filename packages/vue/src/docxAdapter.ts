@@ -17,7 +17,7 @@ import {
   type DocxOutlineSpyView,
   type DocxTableCommand,
   type DocxTableProperties,
-} from '@office-viewer/core';
+} from '@ocean-office-viewer/core';
 
 const CHINESE_FONT_STACK = [
   '宋体', '黑体', '微软雅黑', '微软雅黑 Light', '楷体', '仿宋', '仿宋_GB2312',

@@ -1,8 +1,8 @@
 {
-  "name": "@office-viewer/react",
+  "name": "@ocean-office-viewer/react",
   "version": "0.1.0",
   "type": "module",
-  "description": "React components for @office-viewer/core",
+  "description": "React components for @ocean-office-viewer/core",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -26,7 +26,7 @@
     "lint": "echo \"react: no lint configured\""
   },
   "dependencies": {
-    "@office-viewer/core": "workspace:*",
+    "@ocean-office-viewer/core": "workspace:*",
     "@eigenpal/docx-editor-react": "^1.9.0",
     "@eigenpal/docx-editor-i18n": "^1.9.0"
   },

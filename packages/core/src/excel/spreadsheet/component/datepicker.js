@@ -4,7 +4,7 @@
  * https://github.com/myliang/x-spreadsheet
  *
  * Licensed under the MIT License.
- * Portions of this file were adapted for @office-viewer/core.
+ * Portions of this file were adapted for @ocean-office-viewer/core.
  */
 import Calendar from './calendar';
 import { h } from './element';

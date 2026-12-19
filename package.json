@@ -6,12 +6,12 @@
   "description": "Office document viewer for Vue 3 and React, ported from cweijan/vscode-office",
   "scripts": {
     "build": "pnpm -r build",
-    "build:core": "pnpm --filter @office-viewer/core build",
-    "build:plugins": "pnpm --filter @office-viewer/core-plugins build",
-    "build:vue": "pnpm --filter @office-viewer/vue build",
-    "build:react": "pnpm --filter @office-viewer/react build",
-    "dev": "pnpm --filter @office-viewer/vue-demo dev",
-    "dev:react": "pnpm --filter @office-viewer/react-demo dev",
+    "build:core": "pnpm --filter @ocean-office-viewer/core build",
+    "build:plugins": "pnpm --filter @ocean-office-viewer/core-plugins build",
+    "build:vue": "pnpm --filter @ocean-office-viewer/vue build",
+    "build:react": "pnpm --filter @ocean-office-viewer/react build",
+    "dev": "pnpm --filter @ocean-office-viewer/vue-demo dev",
+    "dev:react": "pnpm --filter @ocean-office-viewer/react-demo dev",
     "typecheck": "pnpm -r typecheck",
     "lint": "pnpm -r lint"
   },

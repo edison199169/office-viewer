@@ -1,4 +1,4 @@
-import { registerTypeLabel } from '@office-viewer/core';
+import { registerTypeLabel } from '@ocean-office-viewer/core';
 import { configTextPlugin } from './plugins/config_text';
 import { jsonPlugin } from './plugins/json';
 

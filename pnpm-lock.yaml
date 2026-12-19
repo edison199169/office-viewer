@@ -14,13 +14,13 @@ importers:
 
   apps/react-demo:
     dependencies:
-      '@office-viewer/core':
+      '@ocean-office-viewer/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@office-viewer/core-plugins':
+      '@ocean-office-viewer/core-plugins':
         specifier: workspace:*
         version: link:../../packages/core-plugins
-      '@office-viewer/react':
+      '@ocean-office-viewer/react':
         specifier: workspace:*
         version: link:../../packages/react
       react:
@@ -45,13 +45,13 @@ importers:
 
   apps/vue-demo:
     dependencies:
-      '@office-viewer/core':
+      '@ocean-office-viewer/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@office-viewer/core-plugins':
+      '@ocean-office-viewer/core-plugins':
         specifier: workspace:*
         version: link:../../packages/core-plugins
-      '@office-viewer/vue':
+      '@ocean-office-viewer/vue':
         specifier: workspace:*
         version: link:../../packages/vue
       vue:
@@ -146,7 +146,7 @@ importers:
 
   packages/core-plugins:
     dependencies:
-      '@office-viewer/core':
+      '@ocean-office-viewer/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:
@@ -165,7 +165,7 @@ importers:
       '@eigenpal/docx-editor-react':
         specifier: ^1.9.0
         version: 1.9.0(@types/react-dom@18.3.7(@types/react@18.3.32))(@types/react@18.3.32)(prosemirror-commands@1.7.2)(prosemirror-dropcursor@1.8.4)(prosemirror-history@1.5.3)(prosemirror-keymap@1.2.3)(prosemirror-model@1.25.13)(prosemirror-state@1.4.4)(prosemirror-tables@1.8.5)(prosemirror-transform@1.12.8)(prosemirror-view@1.44.2)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(vue@3.5.47(typescript@6.0.3))
-      '@office-viewer/core':
+      '@ocean-office-viewer/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:
@@ -199,7 +199,7 @@ importers:
       '@eigenpal/docx-editor-vue':
         specifier: ^1.9.0
         version: 1.9.0(prosemirror-commands@1.7.2)(prosemirror-dropcursor@1.8.4)(prosemirror-history@1.5.3)(prosemirror-keymap@1.2.3)(prosemirror-model@1.25.13)(prosemirror-state@1.4.4)(prosemirror-tables@1.8.5)(prosemirror-transform@1.12.8)(prosemirror-view@1.44.2)(react@18.3.1)(vue@3.5.47(typescript@6.0.3))
-      '@office-viewer/core':
+      '@ocean-office-viewer/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:

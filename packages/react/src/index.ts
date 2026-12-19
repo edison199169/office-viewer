@@ -1,4 +1,4 @@
-import { setDocxAdapter } from '@office-viewer/core';
+import { setDocxAdapter } from '@ocean-office-viewer/core';
 import { mountDocxAdapter } from './docxAdapter';
 import './style.css';
 

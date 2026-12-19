@@ -1,25 +1,25 @@
 # Office Viewer
 
-在浏览器里预览与编辑 Office 文档的组件库。提供框架无关的 `@office-viewer/core`，以及开箱即用的 Vue 3 / React 组件包。
+在浏览器里预览与编辑 Office 文档的组件库。提供框架无关的 `@ocean-office-viewer/core`，以及开箱即用的 Vue 3 / React 组件包。
 
 ## 安装
 
 npm 发布后：
 
 ```bash
-pnpm add @office-viewer/vue vue
-npm i @office-viewer/react react react-dom
-pnpm add @office-viewer/core
-pnpm add @office-viewer/core-plugins
+pnpm add @ocean-office-viewer/vue vue
+npm i @ocean-office-viewer/react react react-dom
+pnpm add @ocean-office-viewer/core
+pnpm add @ocean-office-viewer/core-plugins
 ```
 
 npm 尚未发布时，从 GitHub Release 安装 tarball（`<tag>` / `<version>` 换成实际值，例如 `v0.1.0` / `0.1.0`）：
 
 ```bash
-pnpm add https://github.com/edison199169/office-viewer/releases/download/<tag>/office-viewer-vue-<version>.tgz
-npm i https://github.com/edison199169/office-viewer/releases/download/<tag>/office-viewer-react-<version>.tgz
-npm i https://github.com/edison199169/office-viewer/releases/download/<tag>/office-viewer-core-<version>.tgz
-pnpm add https://github.com/edison199169/office-viewer/releases/download/<tag>/office-viewer-core-plugins-<version>.tgz
+pnpm add https://github.com/edison199169/office-viewer/releases/download/<tag>/ocean-office-viewer-vue-<version>.tgz
+npm i https://github.com/edison199169/office-viewer/releases/download/<tag>/ocean-office-viewer-react-<version>.tgz
+npm i https://github.com/edison199169/office-viewer/releases/download/<tag>/ocean-office-viewer-core-<version>.tgz
+pnpm add https://github.com/edison199169/office-viewer/releases/download/<tag>/ocean-office-viewer-core-plugins-<version>.tgz
 ```
 
 ---
@@ -188,23 +188,23 @@ pnpm build          # 依次构建 core → vue → react → 两个示例应用
 
 | 包                       | 产物目录                | 用途                                                         |
 | ------------------------ | ----------------------- | ------------------------------------------------------------ |
-| `@office-viewer/core`  | `packages/core/dist`  | 框架无关内核：类型识别、渲染器注册表、各格式渲染器、引擎样式 |
-| `@office-viewer/vue`   | `packages/vue/dist`   | Vue 3 组件（含 `vue.css`）                                 |
-| `@office-viewer/react` | `packages/react/dist` | React 组件（含 `react.css`）                               |
+| `@ocean-office-viewer/core`  | `packages/core/dist`  | 框架无关内核：类型识别、渲染器注册表、各格式渲染器、引擎样式 |
+| `@ocean-office-viewer/vue`   | `packages/vue/dist`   | Vue 3 组件（含 `vue.css`）                                 |
+| `@ocean-office-viewer/react` | `packages/react/dist` | React 组件（含 `react.css`）                               |
 
 ### 2. 打成 tarball 引入新项目（推荐）
 
 ```bash
-cd packages/core  && pnpm pack    # → office-viewer-core-0.1.0.tgz
-cd packages/vue   && pnpm pack    # → office-viewer-vue-0.1.0.tgz
-cd packages/react && pnpm pack    # → office-viewer-react-0.1.0.tgz
+cd packages/core  && pnpm pack    # → ocean-office-viewer-core-0.1.0.tgz
+cd packages/vue   && pnpm pack    # → ocean-office-viewer-vue-0.1.0.tgz
+cd packages/react && pnpm pack    # → ocean-office-viewer-react-0.1.0.tgz
 ```
 
 在新项目里安装：
 
 ```bash
-pnpm add /abs/path/office-viewer-core-0.1.0.tgz \
-         /abs/path/office-viewer-vue-0.1.0.tgz
+pnpm add /abs/path/ocean-office-viewer-core-0.1.0.tgz \
+         /abs/path/ocean-office-viewer-vue-0.1.0.tgz
 ```
 
 也可以直接指目录（软链方式，本仓库重新 build 后新项目立即生效）：
@@ -235,10 +235,10 @@ const vendor = '/vendor/office-viewer';
 export default defineConfig({
   resolve: {
     alias: [
-      { find: /^@office-viewer\/core$/, replacement: `${vendor}/core/index.js` },
-      { find: /^@office-viewer\/core\/(.*)$/, replacement: `${vendor}/core/$1` },
-      { find: /^@office-viewer\/vue$/, replacement: `${vendor}/vue/index.js` },
-      { find: /^@office-viewer\/vue\/(.*)$/, replacement: `${vendor}/vue/$1` },
+      { find: /^@ocean-office-viewer\/core$/, replacement: `${vendor}/core/index.js` },
+      { find: /^@ocean-office-viewer\/core\/(.*)$/, replacement: `${vendor}/core/$1` },
+      { find: /^@ocean-office-viewer\/vue$/, replacement: `${vendor}/vue/index.js` },
+      { find: /^@ocean-office-viewer\/vue\/(.*)$/, replacement: `${vendor}/vue/$1` },
     ],
   },
 });
@@ -248,7 +248,7 @@ export default defineConfig({
 
 - **`?url` 资源由新项目的打包器解析**：`libarchive-wasm` 的 `.wasm`（`.rar`/`.7z` 用）与 `pdfjs-dist` 的 worker（PDF 用）在 core 包里是 `?url` 引用，打包时会被产出到**你项目**的 `assets/` 下，nginx 需保证 `/assets/` 可访问。Vite 默认即可；webpack 需要给 `.wasm` 配 `type: 'asset/resource'`。
 - **全局 `Buffer` 由 core 自行补齐，不用你处理**：ExcelJS 解析 xlsx 会走 JSZip 的 nodebuffer 分支，而 JSZip 用 `typeof Buffer` 判断该分支能否使用——打包器会把 browserify 注入的 `Buffer` 丢掉，导致 `xlsx` 报 `nodebuffer is not supported by this platform`（dev 下 esbuild 会内联 polyfill，所以只有打包产物会挂）。core 已在 `packages/core/src/node_buffer.ts` 内联 `buffer` polyfill 并在入口装上全局 `Buffer`，使用方无需任何配置（webpack 用户也不要再手动 polyfill `buffer`）。
-- **样式无需额外引入**：渲染器自带样式注入（`packages/core/src/excel/spreadsheet/styles.ts`），只在本仓库内注入一次、不污染宿主页面；若想统一覆盖引擎样式，再显式引 `@office-viewer/core/style.css`。
+- **样式无需额外引入**：渲染器自带样式注入（`packages/core/src/excel/spreadsheet/styles.ts`），只在本仓库内注入一次、不污染宿主页面；若想统一覆盖引擎样式，再显式引 `@ocean-office-viewer/core/style.css`。
 - **core 与 vue/react 要配套**：框架包依赖 core 的接口约定，两边请使用**同一次构建**的产物。
 - **字体、图标等静态资源都在包内**，无需额外下载。
 
@@ -261,7 +261,7 @@ export default defineConfig({
 | stage       | job         | 做什么                                                                                                                                                   | 产物                                                                            |
 | ----------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | `verify`  | `verify`  | `pnpm install --frozen-lockfile` → `pnpm typecheck` → `pnpm lint` → `pnpm build` → 产物体检（core/vue/react 的入口文件必须存在，缺一即失败） | 失败时保留 `packages/*/dist` 便于排查                                         |
-| `pack`    | `pack`    | 重新构建 → `pnpm pack` 三个包到 `out/`                                                                                                              | `office-viewer-{core,vue,react}-0.1.0.tgz` 作为 GitLab Artifact（保留 30 天） |
+| `pack`    | `pack`    | 重新构建 → `pnpm pack` 三个包到 `out/`                                                                                                              | `ocean-office-viewer-{core,vue,react}-0.1.0.tgz` 作为 GitLab Artifact（保留 30 天） |
 | `publish` | `publish` | **仅 tag 触发、手动执行**：把 tarball 推到 GitLab Package Registry（不推公共 npm）                                                                 | 同上（保留 90 天）                                                              |
 
 环境：Node 20 镜像 + corepack 固定 pnpm 10.9.0；pnpm store 落在仓库内（`.pnpm-store`）按分支缓存。
@@ -274,18 +274,18 @@ export default defineConfig({
   打开本仓库流水线 → `pack` job → Artifacts → 下载 `office-viewer-tarballs` → 解压得到 3 个 `.tgz` → 放进消费方的 `vendor/` 目录后安装：
 
   ```bash
-  pnpm add ./vendor/office-viewer-core-0.1.0.tgz ./vendor/office-viewer-vue-0.1.0.tgz
+  pnpm add ./vendor/ocean-office-viewer-core-0.1.0.tgz ./vendor/ocean-office-viewer-vue-0.1.0.tgz
   ```
 - **方式二：Package Registry**（tag 流水线手动跑 `publish` 之后）
 
   ```ini
   # 消费方 .npmrc
-  @office-viewer:registry=https://<gitlab-host>/api/v4/projects/<project-id>/packages/npm/
+  @ocean-office-viewer:registry=https://<gitlab-host>/api/v4/projects/<project-id>/packages/npm/
   //<gitlab-host>/api/v4/projects/<project-id>/packages/npm/:_authToken=${CI_JOB_TOKEN}
   ```
 
   ```bash
-  pnpm add @office-viewer/core@0.1.0
+  pnpm add @ocean-office-viewer/core@0.1.0
   ```
 
   `CI_JOB_TOKEN` 需带 `api` scope；不配 registry 时用方式一即可。
@@ -330,8 +330,8 @@ app:
 ```jsonc
 {
   "dependencies": {
-    "@office-viewer/core": "file:./vendor/office-viewer/packages/core",
-    "@office-viewer/vue": "file:./vendor/office-viewer/packages/vue"
+    "@ocean-office-viewer/core": "file:./vendor/office-viewer/packages/core",
+    "@ocean-office-viewer/vue": "file:./vendor/office-viewer/packages/vue"
   }
 }
 ```
@@ -352,11 +352,11 @@ pack:
 app:
   script:
     # 制品已在 vendor/ 里（流水线下载或 vendor 目录提交），写进 package.json 才能进 lockfile
-    - pnpm add ./vendor/office-viewer-core-0.1.0.tgz ./vendor/office-viewer-vue-0.1.0.tgz
+    - pnpm add ./vendor/ocean-office-viewer-core-0.1.0.tgz ./vendor/ocean-office-viewer-vue-0.1.0.tgz
     - pnpm build
 ```
 
-> tarball 依赖要写进 `package.json`（`"file:./vendor/office-viewer-core-0.1.0.tgz"`）并提交 lockfile，
+> tarball 依赖要写进 `package.json`（`"file:./vendor/ocean-office-viewer-core-0.1.0.tgz"`）并提交 lockfile，
 > 否则每次 CI 都要 `--no-save`，`--frozen-lockfile` 的依赖安装阶段拿不到它。
 
 **C. 把产物提交进消费方仓库（vendor 目录）**：CI 无需任何额外步骤；代价是每次升级 viewer 都要手工同步一次。
@@ -375,7 +375,7 @@ app:
 
 ```vue
 <script setup lang="ts">
-import { OfficeViewer } from '@office-viewer/vue';
+import { OfficeViewer } from '@ocean-office-viewer/vue';
 const source = '/samples/sample.docx';
 </script>
 
@@ -394,7 +394,7 @@ const source = '/samples/sample.docx';
 ### React
 
 ```tsx
-import { OfficeViewer } from '@office-viewer/react';
+import { OfficeViewer } from '@ocean-office-viewer/react';
 
 <OfficeViewer
   source="/samples/sample.docx"
@@ -409,7 +409,7 @@ import { OfficeViewer } from '@office-viewer/react';
 ### 框架无关（core）
 
 ```ts
-import { render, detectType, toArrayBuffer } from '@office-viewer/core';
+import { render, detectType, toArrayBuffer } from '@ocean-office-viewer/core';
 
 const container = document.querySelector('#viewer')!;
 const bytes = await toArrayBuffer('/samples/sample.xlsx');
@@ -477,7 +477,7 @@ packages/core/dist/
 ```
 
 > **样式**：渲染器自带样式注入，正常使用**不需要**额外引 CSS；
-> 若宿主要统一控制引擎样式，可再引入 `@office-viewer/core/style.css`。
+> 若宿主要统一控制引擎样式，可再引入 `@ocean-office-viewer/core/style.css`。
 
 ### nginx 配置
 

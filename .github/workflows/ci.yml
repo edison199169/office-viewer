@@ -2,10 +2,10 @@
 # Office Viewer —— 构建 / 校验 / 打包 / 发布流水线（GitHub Actions）
 #
 # 可发布包：
-#   @office-viewer/core
-#   @office-viewer/core-plugins
-#   @office-viewer/vue
-#   @office-viewer/react
+#   @ocean-office-viewer/core
+#   @ocean-office-viewer/core-plugins
+#   @ocean-office-viewer/vue
+#   @ocean-office-viewer/react
 # apps/* 为 private demo，不会打包或发布。
 #
 # 流水线：
@@ -133,7 +133,7 @@ jobs:
       - name: Check packed manifests
         run: |
           set -euo pipefail
-          for tarball in out/office-viewer-*.tgz; do
+          for tarball in out/ocean-office-viewer-*.tgz; do
             echo "== $tarball =="
             tar -tzf "$tarball" | grep -E 'package/dist/index\.(js|d\.ts)$'
             manifest="$(tar -xOf "$tarball" package/package.json)"
@@ -145,7 +145,7 @@ jobs:
       - name: Generate checksums
         run: |
           set -euo pipefail
-          ( cd out && sha256sum office-viewer-*.tgz > SHA256SUMS )
+          ( cd out && sha256sum ocean-office-viewer-*.tgz > SHA256SUMS )
           cat out/SHA256SUMS
 
       - name: Upload tarballs
@@ -160,8 +160,8 @@ jobs:
   # ---------------------------------------------------------------------------
   # 3) publish：仅 version tag 触发
   #    - GitHub Release 始终挂上 tarball，消费方可以：
-  #        pnpm add https://github.com/<owner>/office-viewer/releases/download/<tag>/office-viewer-vue-<version>.tgz
-  #    - Release tarball 会把 @office-viewer/* 依赖改写成同 tag 的 tarball URL，
+  #        pnpm add https://github.com/<owner>/office-viewer/releases/download/<tag>/ocean-office-viewer-vue-<version>.tgz
+  #    - Release tarball 会把 @ocean-office-viewer/* 依赖改写成同 tag 的 tarball URL，
   #      这样 npm 尚未发布时，只装 vue/react 也能解析到 core
   #    - 配置了 NPM_TOKEN 时再发布到公共 npm；未配置则跳过 npm，Release 仍然可用
   # ---------------------------------------------------------------------------
@@ -182,7 +182,7 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           registry-url: 'https://registry.npmjs.org'
-          scope: '@office-viewer'
+          scope: '@ocean-office-viewer'
 
       - uses: actions/download-artifact@v4
         with:
@@ -202,14 +202,14 @@ jobs:
           for pkg in core core-plugins vue react; do
             current="$(node -p "require('./packages/${pkg}/package.json').version")"
             if [ "$current" != "$pkg_version" ]; then
-              echo "@office-viewer/${pkg} version $current != $pkg_version"
+              echo "@ocean-office-viewer/${pkg} version $current != $pkg_version"
               exit 1
             fi
           done
-          test -f "out/office-viewer-core-${pkg_version}.tgz"
-          test -f "out/office-viewer-core-plugins-${pkg_version}.tgz"
-          test -f "out/office-viewer-vue-${pkg_version}.tgz"
-          test -f "out/office-viewer-react-${pkg_version}.tgz"
+          test -f "out/ocean-office-viewer-core-${pkg_version}.tgz"
+          test -f "out/ocean-office-viewer-core-plugins-${pkg_version}.tgz"
+          test -f "out/ocean-office-viewer-vue-${pkg_version}.tgz"
+          test -f "out/ocean-office-viewer-react-${pkg_version}.tgz"
 
       - name: Prepare GitHub Release tarballs
         env:
@@ -219,15 +219,15 @@ jobs:
           set -euo pipefail
           mkdir -p out/release
           node .github/scripts/rewrite-release-tarballs.mjs out out/release
-          ( cd out/release && sha256sum office-viewer-*.tgz > SHA256SUMS )
-          tar -xOf "out/release/office-viewer-vue-$(node -p "require('./packages/vue/package.json').version").tgz" package/package.json
+          ( cd out/release && sha256sum ocean-office-viewer-*.tgz > SHA256SUMS )
+          tar -xOf "out/release/ocean-office-viewer-vue-$(node -p "require('./packages/vue/package.json').version").tgz" package/package.json
 
       - name: Attach tarballs to GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          assets=(out/release/office-viewer-*.tgz out/release/SHA256SUMS)
+          assets=(out/release/ocean-office-viewer-*.tgz out/release/SHA256SUMS)
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" "${assets[@]}" --clobber
           else
@@ -247,7 +247,7 @@ jobs:
           fi
           version="$(node -p "require('./packages/core/package.json').version")"
           # Publish core first so vue / react / core-plugins can resolve it from the registry.
-          npm publish "out/office-viewer-core-${version}.tgz" --access public
-          npm publish "out/office-viewer-core-plugins-${version}.tgz" --access public
-          npm publish "out/office-viewer-vue-${version}.tgz" --access public
-          npm publish "out/office-viewer-react-${version}.tgz" --access public
+          npm publish "out/ocean-office-viewer-core-${version}.tgz" --access public
+          npm publish "out/ocean-office-viewer-core-plugins-${version}.tgz" --access public
+          npm publish "out/ocean-office-viewer-vue-${version}.tgz" --access public
+          npm publish "out/ocean-office-viewer-react-${version}.tgz" --access public

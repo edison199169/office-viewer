@@ -17,7 +17,7 @@ export default defineConfig({
         'react-dom',
         'react/jsx-runtime',
         'react-dom/client',
-        '@office-viewer/core',
+        '@ocean-office-viewer/core',
       ],
       output: {
         assetFileNames: (info) => (info.names?.some((name) => name.endsWith('.css')) ? 'react.css' : 'assets/[name][extname]'),

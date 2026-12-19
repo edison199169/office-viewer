@@ -6,6 +6,6 @@ export default defineConfig({
   server: { host: '127.0.0.1', port: 5181, strictPort: false },
   preview: { host: '127.0.0.1', port: 4174 },
   optimizeDeps: {
-    exclude: ['@office-viewer/core', '@office-viewer/react', '@office-viewer/core-plugins'],
+    exclude: ['@ocean-office-viewer/core', '@ocean-office-viewer/react', '@ocean-office-viewer/core-plugins'],
   },
 });

@@ -1,4 +1,4 @@
-import type { RendererHandle, RendererOptions, RenderPayload, ViewerPlugin } from '@office-viewer/core';
+import type { RendererHandle, RendererOptions, RenderPayload, ViewerPlugin } from '@ocean-office-viewer/core';
 
 export const jsonPlugin: ViewerPlugin = {
   type: 'json',

@@ -16,8 +16,8 @@ import {
     type DocxOutlineSpyView,
     type DocxTableCommand,
     type DocxTableProperties
-} from '@office-viewer/core';
-import type { DocxAdapterInstance, DocxAdapterMount, DocxAdapterProps } from '@office-viewer/core';
+} from '@ocean-office-viewer/core';
+import type { DocxAdapterInstance, DocxAdapterMount, DocxAdapterProps } from '@ocean-office-viewer/core';
 
 /**
  * Chinese font stack — matches WPS / Word for Windows defaults.

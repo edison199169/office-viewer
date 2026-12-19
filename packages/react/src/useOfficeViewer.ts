@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { detectType, render, setDocxAdapter } from '@office-viewer/core';
+import { detectType, render, setDocxAdapter } from '@ocean-office-viewer/core';
 import { mountDocxAdapter } from './docxAdapter';
 import type {
   OutlineMode,
@@ -8,7 +8,7 @@ import type {
   ThemeName,
   ViewerPlugin,
   ViewerTypeOptions,
-} from '@office-viewer/core';
+} from '@ocean-office-viewer/core';
 
 export interface UseOfficeViewerOptions {
   source?: PreviewSource;

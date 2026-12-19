@@ -1,8 +1,8 @@
 {
-  "name": "@office-viewer/core-plugins",
+  "name": "@ocean-office-viewer/core-plugins",
   "version": "0.1.0",
   "type": "module",
-  "description": "Plugin-enabled variant of @office-viewer/core: register custom document types per instance",
+  "description": "Plugin-enabled variant of @ocean-office-viewer/core: register custom document types per instance",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -25,7 +25,7 @@
     "lint": "echo \"core-plugins: no lint configured\""
   },
   "dependencies": {
-    "@office-viewer/core": "workspace:*"
+    "@ocean-office-viewer/core": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5.8.3",

@@ -1,10 +1,10 @@
-# @office-viewer/vue
+# @ocean-office-viewer/vue
 
-Vue 3 wrapper around `@office-viewer/core`.
+Vue 3 wrapper around `@ocean-office-viewer/core`.
 
 ```vue
 <script setup lang="ts">
-import { OfficeViewer } from '@office-viewer/vue';
+import { OfficeViewer } from '@ocean-office-viewer/vue';
 </script>
 
 <template>
@@ -12,4 +12,4 @@ import { OfficeViewer } from '@office-viewer/vue';
 </template>
 ```
 
-Peer dependency: `vue ^3.3.0`. Styles: `@office-viewer/vue/style.css`.
+Peer dependency: `vue ^3.3.0`. Styles: `@ocean-office-viewer/vue/style.css`.

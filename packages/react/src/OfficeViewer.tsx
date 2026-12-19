@@ -1,6 +1,6 @@
 import React from 'react';
-import { getTypeLabel } from '@office-viewer/core';
-import type { PreviewSource, PreviewTypeLike, ViewerPlugin, ViewerTypeOptions } from '@office-viewer/core';
+import { getTypeLabel } from '@ocean-office-viewer/core';
+import type { PreviewSource, PreviewTypeLike, ViewerPlugin, ViewerTypeOptions } from '@ocean-office-viewer/core';
 import { useOfficeViewer } from './useOfficeViewer';
 
 export interface OfficeViewerProps {

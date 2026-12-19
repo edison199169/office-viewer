@@ -44,9 +44,9 @@ pack:
     - pnpm install --frozen-lockfile
     - pnpm build
     - mkdir -p out
-    - pnpm --filter @office-viewer/core pack --pack-destination "$CI_PROJECT_DIR/out"
-    - pnpm --filter @office-viewer/vue pack --pack-destination "$CI_PROJECT_DIR/out"
-    - pnpm --filter @office-viewer/react pack --pack-destination "$CI_PROJECT_DIR/out"
+    - pnpm --filter @ocean-office-viewer/core pack --pack-destination "$CI_PROJECT_DIR/out"
+    - pnpm --filter @ocean-office-viewer/vue pack --pack-destination "$CI_PROJECT_DIR/out"
+    - pnpm --filter @ocean-office-viewer/react pack --pack-destination "$CI_PROJECT_DIR/out"
   artifacts:
     name: office-viewer-tarballs
     paths:
@@ -62,9 +62,9 @@ publish:
     - pnpm install --frozen-lockfile
     - pnpm build
     - mkdir -p out
-    - pnpm --filter @office-viewer/core pack --pack-destination "$CI_PROJECT_DIR/out"
-    - pnpm --filter @office-viewer/vue pack --pack-destination "$CI_PROJECT_DIR/out"
-    - pnpm --filter @office-viewer/react pack --pack-destination "$CI_PROJECT_DIR/out"
+    - pnpm --filter @ocean-office-viewer/core pack --pack-destination "$CI_PROJECT_DIR/out"
+    - pnpm --filter @ocean-office-viewer/vue pack --pack-destination "$CI_PROJECT_DIR/out"
+    - pnpm --filter @ocean-office-viewer/react pack --pack-destination "$CI_PROJECT_DIR/out"
     - |
       for tarball in out/*.tgz; do
         pnpm publish "$tarball" --no-git-checks --registry "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/npm/"

@@ -9,7 +9,7 @@ export default defineConfig({
       fileName: () => 'index.js',
     },
     rollupOptions: {
-      external: ['@office-viewer/core'],
+      external: ['@ocean-office-viewer/core'],
     },
     emptyOutDir: true,
   },

@@ -1,5 +1,5 @@
 /**
- * Public types for @office-viewer/core.
+ * Public types for @ocean-office-viewer/core.
  * Framework packages and plugins import these contracts.
  */
 

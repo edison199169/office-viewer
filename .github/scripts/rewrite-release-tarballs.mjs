@@ -3,7 +3,7 @@
  *
  * `pnpm pack` turns `workspace:*` into a real version such as `0.1.0`. That is
  * correct for `npm publish`, but an outside `pnpm add <vue.tgz>` would then
- * look up `@office-viewer/core@0.1.0` on the registry. Release tarballs instead
+ * look up `@ocean-office-viewer/core@0.1.0` on the registry. Release tarballs instead
  * point those internal dependencies at the matching GitHub Release asset URLs.
  */
 import { execFileSync } from 'node:child_process';
@@ -41,7 +41,7 @@ function rewriteDependencyMap(deps, version) {
   if (!deps) return false;
   let changed = false;
   for (const name of Object.keys(deps)) {
-    if (!name.startsWith('@office-viewer/')) continue;
+    if (!name.startsWith('@ocean-office-viewer/')) continue;
     deps[name] = releaseUrl(name, version);
     changed = true;
   }

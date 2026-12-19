@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
-import { OfficeViewer } from '@office-viewer/vue';
-import type { PreviewSource, ViewerPlugin, ViewerTypeOptions } from '@office-viewer/core';
-import { configTextPlugin, jsonPlugin } from '@office-viewer/core-plugins';
+import { OfficeViewer } from '@ocean-office-viewer/vue';
+import type { PreviewSource, ViewerPlugin, ViewerTypeOptions } from '@ocean-office-viewer/core';
+import { configTextPlugin, jsonPlugin } from '@ocean-office-viewer/core-plugins';
 
 const url = ref('/samples/sample.docx');
 const source = ref<PreviewSource | null>(null);

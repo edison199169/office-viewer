@@ -1,4 +1,4 @@
-import type { ViewerPlugin } from '@office-viewer/core';
+import type { ViewerPlugin } from '@ocean-office-viewer/core';
 import { mountText } from './json';
 
 export const configTextPlugin: ViewerPlugin = {

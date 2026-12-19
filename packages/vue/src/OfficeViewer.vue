@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { getTypeLabel } from '@office-viewer/core';
-import type { OutlineMode, PreviewSource, PreviewTypeLike, ThemeName, ViewerPlugin, ViewerTypeOptions } from '@office-viewer/core';
+import { getTypeLabel } from '@ocean-office-viewer/core';
+import type { OutlineMode, PreviewSource, PreviewTypeLike, ThemeName, ViewerPlugin, ViewerTypeOptions } from '@ocean-office-viewer/core';
 import { useOfficeViewer } from './useOfficeViewer';
 
 const props = withDefaults(defineProps<{

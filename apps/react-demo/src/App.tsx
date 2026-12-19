@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { OfficeViewer } from '@office-viewer/react';
-import type { PreviewSource, ViewerPlugin, ViewerTypeOptions } from '@office-viewer/core';
-import { configTextPlugin, jsonPlugin } from '@office-viewer/core-plugins';
+import { OfficeViewer } from '@ocean-office-viewer/react';
+import type { PreviewSource, ViewerPlugin, ViewerTypeOptions } from '@ocean-office-viewer/core';
+import { configTextPlugin, jsonPlugin } from '@ocean-office-viewer/core-plugins';
 
 export default function App(): React.ReactElement {
   const [url, setUrl] = useState('/samples/sample.docx');

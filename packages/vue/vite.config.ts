@@ -12,7 +12,7 @@ export default defineConfig({
       cssFileName: 'vue',
     },
     rollupOptions: {
-      external: ['vue', '@office-viewer/core'],
+      external: ['vue', '@ocean-office-viewer/core'],
       output: {
         assetFileNames: (info) => (info.names?.some((name) => name.endsWith('.css')) ? 'vue.css' : 'assets/[name][extname]'),
       },
