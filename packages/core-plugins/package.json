@@ -1,6 +1,6 @@
 {
   "name": "@ocean-office-viewer/core-plugins",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "description": "Plugin-enabled variant of @ocean-office-viewer/core: register custom document types per instance",
   "main": "./dist/index.js",

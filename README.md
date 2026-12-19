@@ -13,7 +13,7 @@ pnpm add @ocean-office-viewer/core
 pnpm add @ocean-office-viewer/core-plugins
 ```
 
-npm 尚未发布时，从 GitHub Release 安装 tarball（`<tag>` / `<version>` 换成实际值，例如 `v0.1.0` / `0.1.0`）：
+npm 尚未发布时，从 GitHub Release 安装 tarball（`<tag>` / `<version>` 换成实际值，例如 `v1.0.0` / `1.0.0`）：
 
 ```bash
 pnpm add https://github.com/edison199169/office-viewer/releases/download/<tag>/ocean-office-viewer-vue-<version>.tgz
@@ -195,16 +195,16 @@ pnpm build          # 依次构建 core → vue → react → 两个示例应用
 ### 2. 打成 tarball 引入新项目（推荐）
 
 ```bash
-cd packages/core  && pnpm pack    # → ocean-office-viewer-core-0.1.0.tgz
-cd packages/vue   && pnpm pack    # → ocean-office-viewer-vue-0.1.0.tgz
-cd packages/react && pnpm pack    # → ocean-office-viewer-react-0.1.0.tgz
+cd packages/core  && pnpm pack    # → ocean-office-viewer-core-1.0.0.tgz
+cd packages/vue   && pnpm pack    # → ocean-office-viewer-vue-1.0.0.tgz
+cd packages/react && pnpm pack    # → ocean-office-viewer-react-1.0.0.tgz
 ```
 
 在新项目里安装：
 
 ```bash
-pnpm add /abs/path/ocean-office-viewer-core-0.1.0.tgz \
-         /abs/path/ocean-office-viewer-vue-0.1.0.tgz
+pnpm add /abs/path/ocean-office-viewer-core-1.0.0.tgz \
+         /abs/path/ocean-office-viewer-vue-1.0.0.tgz
 ```
 
 也可以直接指目录（软链方式，本仓库重新 build 后新项目立即生效）：
@@ -261,7 +261,7 @@ export default defineConfig({
 | stage       | job         | 做什么                                                                                                                                                   | 产物                                                                            |
 | ----------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | `verify`  | `verify`  | `pnpm install --frozen-lockfile` → `pnpm typecheck` → `pnpm lint` → `pnpm build` → 产物体检（core/vue/react 的入口文件必须存在，缺一即失败） | 失败时保留 `packages/*/dist` 便于排查                                         |
-| `pack`    | `pack`    | 重新构建 → `pnpm pack` 三个包到 `out/`                                                                                                              | `ocean-office-viewer-{core,vue,react}-0.1.0.tgz` 作为 GitLab Artifact（保留 30 天） |
+| `pack`    | `pack`    | 重新构建 → `pnpm pack` 三个包到 `out/`                                                                                                              | `ocean-office-viewer-{core,vue,react}-1.0.0.tgz` 作为 GitLab Artifact（保留 30 天） |
 | `publish` | `publish` | **仅 tag 触发、手动执行**：把 tarball 推到 GitLab Package Registry（不推公共 npm）                                                                 | 同上（保留 90 天）                                                              |
 
 环境：Node 20 镜像 + corepack 固定 pnpm 10.9.0；pnpm store 落在仓库内（`.pnpm-store`）按分支缓存。
@@ -274,7 +274,7 @@ export default defineConfig({
   打开本仓库流水线 → `pack` job → Artifacts → 下载 `office-viewer-tarballs` → 解压得到 3 个 `.tgz` → 放进消费方的 `vendor/` 目录后安装：
 
   ```bash
-  pnpm add ./vendor/ocean-office-viewer-core-0.1.0.tgz ./vendor/ocean-office-viewer-vue-0.1.0.tgz
+  pnpm add ./vendor/ocean-office-viewer-core-1.0.0.tgz ./vendor/ocean-office-viewer-vue-1.0.0.tgz
   ```
 - **方式二：Package Registry**（tag 流水线手动跑 `publish` 之后）
 
@@ -285,7 +285,7 @@ export default defineConfig({
   ```
 
   ```bash
-  pnpm add @ocean-office-viewer/core@0.1.0
+  pnpm add @ocean-office-viewer/core@1.0.0
   ```
 
   `CI_JOB_TOKEN` 需带 `api` scope；不配 registry 时用方式一即可。
@@ -309,7 +309,7 @@ stages: [build, deploy]
 viewer:
   stage: build
   script:
-    - git clone --depth 1 -b v0.1.0 https://your.git/office-viewer.git vendor/office-viewer
+    - git clone --depth 1 -b v1.0.0 https://your.git/office-viewer.git vendor/office-viewer
     - cd vendor/office-viewer && pnpm install --frozen-lockfile && pnpm build
   artifacts:
     paths:
@@ -352,11 +352,11 @@ pack:
 app:
   script:
     # 制品已在 vendor/ 里（流水线下载或 vendor 目录提交），写进 package.json 才能进 lockfile
-    - pnpm add ./vendor/ocean-office-viewer-core-0.1.0.tgz ./vendor/ocean-office-viewer-vue-0.1.0.tgz
+    - pnpm add ./vendor/ocean-office-viewer-core-1.0.0.tgz ./vendor/ocean-office-viewer-vue-1.0.0.tgz
     - pnpm build
 ```
 
-> tarball 依赖要写进 `package.json`（`"file:./vendor/ocean-office-viewer-core-0.1.0.tgz"`）并提交 lockfile，
+> tarball 依赖要写进 `package.json`（`"file:./vendor/ocean-office-viewer-core-1.0.0.tgz"`）并提交 lockfile，
 > 否则每次 CI 都要 `--no-save`，`--frozen-lockfile` 的依赖安装阶段拿不到它。
 
 **C. 把产物提交进消费方仓库（vendor 目录）**：CI 无需任何额外步骤；代价是每次升级 viewer 都要手工同步一次。
@@ -365,7 +365,7 @@ app:
 
 - **Docker 构建**：软链方式必须把 viewer 源码一起 `COPY` 进镜像（或在构建阶段先 `pnpm pack`、再 `COPY` tarball），否则镜像内 `node_modules` 的软链会指向不存在的路径。
 - **缓存**：缓存 pnpm store（`pnpm store path`）；viewer 的 `dist` 可按 commit sha 缓存，避免重复构建。
-- **版本对齐**：软链方式没有版本约束，CI 建议按 tag / commit sha 固定 clone（`git clone -b v0.1.0` 或 `--depth 1` + 指定 sha），否则每次构建结果都可能不同。
+- **版本对齐**：软链方式没有版本约束，CI 建议按 tag / commit sha 固定 clone（`git clone -b v1.0.0` 或 `--depth 1` + 指定 sha），否则每次构建结果都可能不同。
 - **`?url` 资源**：core 包里的 wasm（`.rar`/`.7z`）与 pdf.js worker（PDF）在**消费方**的打包阶段解析并产出到消费方的 `assets/`，CI 无需额外拷贝，但 Docker 里要保证打包步骤执行。
 - **lockfile**：`file:` 依赖在 lockfile 里的解析结果随路径变化；CI 目录布局与本地不一致时用 `--no-frozen-lockfile`，或统一使用相对路径（推荐）。
 

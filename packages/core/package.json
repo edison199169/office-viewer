@@ -1,6 +1,6 @@
 {
   "name": "@ocean-office-viewer/core",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "description": "Framework-agnostic Office document rendering core",
   "main": "./dist/index.js",
