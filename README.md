@@ -2,8 +2,6 @@
 
 在浏览器里预览与编辑 Office 文档的组件库。提供框架无关的 `@office-viewer/core`，以及开箱即用的 Vue 3 / React 组件包。
 
-上游思路来自 [cweijan/vscode-office](https://github.com/cweijan/vscode-office)。
-
 ---
 
 ## 特性
