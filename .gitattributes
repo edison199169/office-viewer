@@ -1,0 +1,2 @@
+# Store text files with CRLF and disable platform-specific EOL conversion.
+* -text
