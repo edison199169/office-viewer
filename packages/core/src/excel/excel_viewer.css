@@ -1,0 +1,76 @@
+.excel-viewer {
+  --excel-header-bg: #f2f3f5;
+  --excel-header-fg: #4a5568;
+  --excel-cell-bg: #ffffff;
+  --excel-fg: #1a202c;
+  --excel-grid-line: #e1e4e8;
+  --excel-muted-line: #d1d5db;
+  --excel-locked-indicator: color-mix(in srgb, #3d9970 42%, transparent);
+  --excel-selection: rgba(75, 137, 255, 0.9);
+  height: 100%;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: var(--excel-cell-bg);
+  color: var(--excel-fg);
+}
+.excel-viewer--dark {
+  --excel-header-bg: #2b2d31;
+  --excel-header-fg: #c8cdd4;
+  --excel-cell-bg: #1e1f22;
+  --excel-fg: #e6e8eb;
+  --excel-grid-line: #3a3d42;
+  --excel-muted-line: #4a4e55;
+  --excel-locked-indicator: color-mix(in srgb, #73c991 38%, transparent);
+  --excel-selection: #3794ff;
+}
+.excel-viewer .excel-grid {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+.excel-viewer .x-spreadsheet {
+  height: 100%;
+}
+.excel-find {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--excel-grid-line);
+  background: var(--excel-header-bg);
+  color: var(--excel-fg);
+  font: 13px/1.4 "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+.excel-find input {
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--excel-muted-line);
+  border-radius: 4px;
+  background: var(--excel-cell-bg);
+  color: inherit;
+}
+.excel-find button {
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--excel-muted-line);
+  border-radius: 4px;
+  background: var(--excel-cell-bg);
+  color: inherit;
+  cursor: pointer;
+}
+.excel-toast {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #323232;
+  color: #fff;
+  font: 13px/1.4 "Segoe UI", "Microsoft YaHei", sans-serif;
+  pointer-events: none;
+}

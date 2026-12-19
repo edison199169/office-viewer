@@ -1,0 +1,75 @@
+# Node 20 + Corepack pnpm 10.9.0. Store lives in the repo so the branch cache can reuse it.
+image: node:20
+
+stages:
+  - verify
+  - pack
+  - publish
+
+variables:
+  PNPM_VERSION: "10.9.0"
+  PNPM_STORE: "$CI_PROJECT_DIR/.pnpm-store"
+
+cache:
+  key: "$CI_COMMIT_REF_SLUG"
+  paths:
+    - .pnpm-store
+
+before_script:
+  - corepack enable
+  - corepack prepare "pnpm@${PNPM_VERSION}" --activate
+  - pnpm config set store-dir "$PNPM_STORE"
+
+verify:
+  stage: verify
+  script:
+    - pnpm install --frozen-lockfile
+    - pnpm typecheck
+    - pnpm lint
+    - pnpm build
+    - test -f packages/core/dist/index.js
+    - test -f packages/vue/dist/index.js
+    - test -f packages/react/dist/index.js
+  artifacts:
+    when: on_failure
+    paths:
+      - packages/core/dist
+      - packages/vue/dist
+      - packages/react/dist
+    expire_in: 7 days
+
+pack:
+  stage: pack
+  script:
+    - pnpm install --frozen-lockfile
+    - pnpm build
+    - mkdir -p out
+    - pnpm --filter @office-viewer/core pack --pack-destination "$CI_PROJECT_DIR/out"
+    - pnpm --filter @office-viewer/vue pack --pack-destination "$CI_PROJECT_DIR/out"
+    - pnpm --filter @office-viewer/react pack --pack-destination "$CI_PROJECT_DIR/out"
+  artifacts:
+    name: office-viewer-tarballs
+    paths:
+      - out/*.tgz
+    expire_in: 30 days
+
+publish:
+  stage: publish
+  when: manual
+  rules:
+    - if: $CI_COMMIT_TAG
+  script:
+    - pnpm install --frozen-lockfile
+    - pnpm build
+    - mkdir -p out
+    - pnpm --filter @office-viewer/core pack --pack-destination "$CI_PROJECT_DIR/out"
+    - pnpm --filter @office-viewer/vue pack --pack-destination "$CI_PROJECT_DIR/out"
+    - pnpm --filter @office-viewer/react pack --pack-destination "$CI_PROJECT_DIR/out"
+    - |
+      for tarball in out/*.tgz; do
+        pnpm publish "$tarball" --no-git-checks --registry "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/npm/"
+      done
+  artifacts:
+    paths:
+      - out/*.tgz
+    expire_in: 90 days

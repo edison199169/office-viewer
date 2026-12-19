@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Office Viewer — Vue Demo</title>
+    <style>
+      html, body, #app { height: 100%; margin: 0; }
+      body { font: 14px/1.4 "Segoe UI", "Microsoft YaHei", sans-serif; color: #1f2328; background: #f3f4f6; }
+      .demo { height: 100%; display: flex; flex-direction: column; }
+      .demo__header, .demo__footer { padding: 10px 16px; background: #fff; }
+      .demo__header h1 { margin: 0 0 4px; font-size: 18px; }
+      .demo__hint, .demo__footer { color: #57606a; font-size: 12px; }
+      .demo__controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; padding: 8px 16px; background: #fff; border-top: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; }
+      .demo__field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+      .demo__field input[type="text"], .demo__field textarea { min-width: 280px; }
+      .demo__field--wide { flex: 1; min-width: 280px; }
+      .demo__btn { height: 32px; padding: 0 12px; }
+      .demo__stage { flex: 1; min-height: 0; padding: 12px; }
+      .demo__stage .office-viewer { height: 100%; background: #fff; border: 1px solid #e5e7eb; }
+      .demo__error { color: #b42318; }
+      .demo__placeholder { margin: 24px; color: #57606a; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

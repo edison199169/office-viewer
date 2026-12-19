@@ -1,0 +1,43 @@
+/*
+ * x-spreadsheet
+ * Copyright (c) 2017 myliang
+ * https://github.com/myliang/x-spreadsheet
+ *
+ * Licensed under the MIT License.
+ * Portions of this file were adapted for @office-viewer/core.
+ */
+import Dropdown from '../dropdown';
+import DropdownItem from './dropdown_item';
+
+import { cssPrefix } from '../../config';
+import { h } from '../element';
+import Icon from '../icon';
+
+class DropdownMore extends Dropdown {
+  constructor() {
+    const icon = new Icon('ellipsis');
+    const moreBtns = h('div', `${cssPrefix}-toolbar-more`);
+    super(icon, 'auto', false, 'bottom-right', moreBtns);
+    this.moreBtns = moreBtns;
+    this.contentEl.css('max-width', '420px');
+  }
+}
+
+export default class More extends DropdownItem {
+  constructor() {
+    super('more');
+    this.el.hide();
+  }
+
+  dropdown() {
+    return new DropdownMore();
+  }
+
+  show() {
+    this.el.show();
+  }
+
+  hide() {
+    this.el.hide();
+  }
+}

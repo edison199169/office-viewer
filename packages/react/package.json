@@ -1,0 +1,72 @@
+{
+  "name": "@office-viewer/react",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "React components for @office-viewer/core",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./style.css": "./dist/react.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "vite build && node scripts/build-types.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "echo \"react: no lint configured\""
+  },
+  "dependencies": {
+    "@office-viewer/core": "workspace:*",
+    "@eigenpal/docx-editor-react": "^1.9.0",
+    "@eigenpal/docx-editor-i18n": "^1.9.0"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^6.3.5",
+    "vite-plugin-dts": "^4.5.4"
+  },
+  "license": "MIT",
+  "author": [
+    "Your Name <you@example.com>"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/office-viewer.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/office-viewer/issues"
+  },
+  "homepage": "https://github.com/your-org/office-viewer#readme",
+  "keywords": [
+    "office",
+    "docx",
+    "xlsx",
+    "pptx",
+    "preview",
+    "viewer",
+    "react",
+    "office-viewer"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

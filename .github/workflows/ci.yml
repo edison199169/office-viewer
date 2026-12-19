@@ -1,0 +1,183 @@
+# =============================================================================
+# Office Viewer —— 构建 / 校验 / 打包流水线（GitHub Actions 版）
+#
+# 三个包不发布到公共 npm，产物以 artifact 形式提供：
+#   packages/core|vue|react -> out/office-viewer-{core,vue,react}-<version>.tgz
+# 消费方项目在 CI 里 `pnpm add ./office-viewer-core-<version>.tgz` 引入。
+#
+# 流水线：
+#   verify   安装依赖 -> 类型检查 -> lint -> 构建 -> 产物体检（产出 dist）
+#   pack     复用 verify 的 dist -> 打成 tarball -> 作为 artifact 产出
+#   publish  仅 tag 触发，发布到 GitHub Packages（通过 environment 审批实现手动）
+# =============================================================================
+
+name: CI
+
+on:
+  push:
+    branches: ['**']
+    tags: ['**']
+  pull_request:
+  workflow_dispatch:
+
+# 同一 ref 的新运行会取消旧运行（对应 GitLab 的 interruptible: true）
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '20'
+  PNPM_VERSION: '10.9.0'
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # 1) verify：类型检查 + lint + 构建 + 产物体检
+  #    - 成功/失败都上传 dist，供 pack 复用或失败时排查
+  # ---------------------------------------------------------------------------
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # 若构建需要 git 历史（git describe 等），保留 0；否则可改为 1 加速
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install
+        run: pnpm install --frozen-lockfile --prefer-offline
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Build
+        run: pnpm build
+
+      - name: Check dist artifacts
+        run: |
+          set -euo pipefail
+          test -f packages/core/dist/index.js
+          test -f packages/core/dist/core.css
+          test -f packages/vue/dist/index.js
+          test -f packages/react/dist/index.js
+
+      - name: Upload dist
+        # 与 GitLab 版一致：成功和失败都上传，便于排查
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: office-viewer-dist
+          path: |
+            packages/core/dist
+            packages/vue/dist
+            packages/react/dist
+          retention-days: 3
+
+  # ---------------------------------------------------------------------------
+  # 2) pack：产出可供消费方安装的 tarball
+  #    - 复用 verify 的 dist，不再重复 install / build
+  #    - --ignore-scripts 避免 package.json 的 prepack 再次触发 build
+  #    - PR 时不跑，只在 push 分支 / tag 时跑
+  # ---------------------------------------------------------------------------
+  pack:
+    needs: verify
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      # 还原 dist：上传时 common ancestor 是 packages/，
+      # 下载到 packages/ 后路径正好还原为 packages/core/dist 等
+      - uses: actions/download-artifact@v4
+        with:
+          name: office-viewer-dist
+          path: packages
+
+      - name: Pack tarballs
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          ( cd packages/core  && pnpm pack --ignore-scripts --pack-destination "$GITHUB_WORKSPACE/out" )
+          ( cd packages/vue   && pnpm pack --ignore-scripts --pack-destination "$GITHUB_WORKSPACE/out" )
+          ( cd packages/react && pnpm pack --ignore-scripts --pack-destination "$GITHUB_WORKSPACE/out" )
+          ls -l out
+
+      - name: Generate checksums
+        run: |
+          set -euo pipefail
+          ( cd out && sha256sum office-viewer-*.tgz > SHA256SUMS )
+          cat out/SHA256SUMS
+
+      - name: Upload tarballs
+        uses: actions/upload-artifact@v4
+        with:
+          name: office-viewer-tarballs
+          path: |
+            out/*.tgz
+            out/SHA256SUMS
+          retention-days: 30
+
+  # ---------------------------------------------------------------------------
+  # 3) publish：仅 tag 触发，发布到 GitHub Packages
+  #    - 通过 environment 的 required reviewers 实现"手动审批"语义
+  #      （在仓库 Settings > Environments 新建 publish，勾选 Required reviewers）
+  #    - 需要 packages: write 权限；使用 GITHUB_TOKEN，无需额外 secret
+  # ---------------------------------------------------------------------------
+  publish:
+    needs: pack
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    environment: publish
+    permissions:
+      contents: read
+      packages: write
+    # 发布类 job 不允许被取消，避免半发布状态
+    concurrency:
+      group: publish-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      # setup-node 会自动写 .npmrc：
+      #   //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@office-viewer'
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: office-viewer-tarballs
+          path: out
+
+      - name: Publish to GitHub Packages
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          files=(out/office-viewer-*.tgz)
+          test ${#files[@]} -gt 0 || { echo "no tarballs found in out/"; exit 1; }
+          for f in "${files[@]}"; do
+            npm publish --registry https://npm.pkg.github.com "$f"
+          done
+          ls -l out

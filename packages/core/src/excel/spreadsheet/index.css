@@ -1,0 +1,62 @@
+/* Reconstructed engine chrome. The original index.less and SVG icons were not in the extract. */
+.x-spreadsheet{position:relative;box-sizing:border-box;height:100%;overflow:hidden;background:#fff;color:#222;font:13px/1.4 Calibri,"Segoe UI","Microsoft YaHei",sans-serif;user-select:none}
+.x-spreadsheet *{box-sizing:border-box}
+.x-spreadsheet-toolbar{display:flex;align-items:center;height:41px;padding:0 6px;background:#f8f9fb;border-bottom:1px solid #e6e8eb;overflow:hidden}
+.x-spreadsheet-toolbar-btns{display:flex;align-items:center;gap:2px;min-width:0;flex:1}
+.x-spreadsheet-toolbar-btn{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 4px;border-radius:4px;cursor:pointer}
+.x-spreadsheet-toolbar-btn:hover{background:#e9eef5}
+.x-spreadsheet-toolbar-btn.active,.x-spreadsheet-toolbar-btn.disabled{background:#e1e7ef}
+.x-spreadsheet-toolbar-btn.disabled{opacity:.45;pointer-events:none}
+.x-spreadsheet-toolbar-divider{width:1px;height:18px;margin:0 4px;background:#e1e4e8}
+.x-spreadsheet-icon{width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center}
+.x-spreadsheet-icon-img{width:16px;height:16px}
+.x-spreadsheet-formula-bar{display:flex;align-items:center;height:36px;border-bottom:1px solid #e6e8eb;background:#fff}
+.x-spreadsheet-formula-bar-name{width:72px;height:24px;margin:0 6px;border:1px solid #d0d7de;border-radius:3px;padding:0 4px}
+.x-spreadsheet-formula-bar-input{flex:1;height:24px;margin-right:8px;border:1px solid #d0d7de;border-radius:3px;padding:0 6px}
+.x-spreadsheet-sheet{position:relative;overflow:hidden}
+.x-spreadsheet-table{vertical-align:bottom}
+.x-spreadsheet-overlayer{position:absolute;left:0;top:0;overflow:scroll;z-index:1}
+.x-spreadsheet-overlayer-content,.x-spreadsheet-scroll-content,.x-spreadsheet-scroll-viewport{position:relative}
+.x-spreadsheet-scrollbar{position:absolute;z-index:3;overflow:scroll;background:transparent}
+.x-spreadsheet-scrollbar.vertical{top:0;right:0;width:15px;overflow-y:scroll;overflow-x:hidden}
+.x-spreadsheet-scrollbar.horizontal{left:0;bottom:0;height:15px;overflow-x:scroll;overflow-y:hidden}
+.x-spreadsheet-scrollbar::-webkit-scrollbar{width:12px;height:12px}
+.x-spreadsheet-editor,.x-spreadsheet-selector,.x-spreadsheet-selector-area,.x-spreadsheet-selector-corner,.x-spreadsheet-selector-clipboard,.x-spreadsheet-selector-autofill{position:absolute;box-sizing:border-box}
+.x-spreadsheet-selector-area{border:2px solid #1a73e8;background:rgba(26,115,232,.08)}
+.x-spreadsheet-selector-corner{width:6px;height:6px;right:-5px;bottom:-5px;background:#1a73e8;border:1px solid #fff;cursor:crosshair}
+.x-spreadsheet-selector-clipboard{border:2px dashed #1a73e8}
+.x-spreadsheet-editor-area{border:2px solid #1a73e8;background:#fff}
+.x-spreadsheet-editor textarea{border:0;outline:none;resize:none;width:100%;height:100%;font:inherit;padding:0}
+.x-spreadsheet-bottombar{display:flex;align-items:center;height:30px;border-top:1px solid #e6e8eb;background:#f6f8fa;position:relative}
+.x-spreadsheet-sheet-nav,.x-spreadsheet-sheet-actions{display:flex;align-items:center;flex:none}
+.x-spreadsheet-sheet-tabs{display:flex;align-items:center;min-width:0;flex:1}
+.x-spreadsheet-menu{display:flex;align-items:stretch;margin:0;padding:0;list-style:none;overflow:hidden;flex:1;height:30px}
+.x-spreadsheet-menu li{display:flex;align-items:center;padding:0 12px;border-right:1px solid #e6e8eb;cursor:pointer;white-space:nowrap;height:30px}
+.x-spreadsheet-menu li.active{background:#fff;color:#1a73e8;font-weight:600}
+.x-spreadsheet-sheet-nav-btn,.x-spreadsheet-sheet-action-btn{width:24px;height:24px;border:0;background:transparent;cursor:pointer}
+.x-spreadsheet-contextmenu,.x-spreadsheet-sheet-more-menu{position:absolute;z-index:20;background:#fff;border:1px solid #d0d7de;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:4px 0}
+.x-spreadsheet-item{padding:4px 12px;cursor:pointer;white-space:nowrap}
+.x-spreadsheet-item:hover{background:#f3f6fb}
+.x-spreadsheet-item.divider{height:1px;margin:4px 0;padding:0;background:#e6e8eb}
+.x-spreadsheet-suggest,.x-spreadsheet-modal,.x-spreadsheet-calendar{position:absolute;z-index:30;background:#fff;border:1px solid #d0d7de;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.codicon{display:inline-block;width:16px;text-align:center;font-style:normal;font-family:inherit;line-height:1}
+.codicon-add::before{content:"+"}
+.codicon-chevron-left::before{content:"‹"}
+.codicon-chevron-right::before{content:"›"}
+.codicon-ellipsis::before{content:"⋯"}
+.codicon-edit::before{content:"✎"}
+.codicon-files::before{content:"⧉"}
+.codicon-trash::before{content:"✕"}
+.codicon-bold::before{content:"B";font-weight:700}
+.codicon-italic::before{content:"I";font-style:italic}
+.codicon-strikethrough::before{content:"S";text-decoration:line-through}
+.codicon-eraser::before{content:"⌫"}
+.codicon-word-wrap::before{content:"↩"}
+.codicon-more::before{content:"⋯"}
+.codicon-save::before{content:"⇩"}
+.codicon-save-as::before{content:"⎘"}
+.codicon-search::before{content:"⌕"}
+.codicon-filter::before{content:"▽"}
+.codicon-pin::before{content:"⌖"}
+.codicon-redo::before{content:"↻"}
+.x-spreadsheet-icon-flip-horizontal{transform:scaleX(-1)}

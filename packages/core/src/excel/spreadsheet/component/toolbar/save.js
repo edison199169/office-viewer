@@ -1,0 +1,32 @@
+/*
+ * x-spreadsheet
+ * Copyright (c) 2017 myliang
+ * https://github.com/myliang/x-spreadsheet
+ *
+ * Licensed under the MIT License.
+ * Portions of this file were adapted for @office-viewer/core.
+ */
+import Item from './item';
+import Icon from '../icon';
+
+export default class Save extends Item {
+  constructor() {
+    super('save', 'Ctrl+S');
+    this.el.disabled(true);
+  }
+
+  element() {
+    return super.element()
+      .child(new Icon('save'))
+      .on('click', () => {
+        if (!this.el.el.classList.contains('disabled')) {
+          this.trackTelemetry();
+          this.change('save');
+        }
+      });
+  }
+
+  setEnabled(enabled) {
+    this.el.disabled(!enabled);
+  }
+}

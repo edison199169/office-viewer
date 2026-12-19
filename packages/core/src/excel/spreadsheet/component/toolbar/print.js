@@ -1,0 +1,15 @@
+/*
+ * x-spreadsheet
+ * Copyright (c) 2017 myliang
+ * https://github.com/myliang/x-spreadsheet
+ *
+ * Licensed under the MIT License.
+ * Portions of this file were adapted for @office-viewer/core.
+ */
+import IconItem from './icon_item';
+
+export default class Print extends IconItem {
+  constructor() {
+    super('print', 'Ctrl+P');
+  }
+}

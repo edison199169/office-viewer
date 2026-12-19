@@ -1,0 +1,10 @@
+packages:
+  - "packages/*"
+  - "apps/*"
+
+# pnpm 10 ignores dependency build scripts unless they are listed.
+# The root package.json repeats this list for older pnpm.
+onlyBuiltDependencies:
+  - esbuild
+  - core-js
+  - es5-ext

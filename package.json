@@ -1,0 +1,32 @@
+{
+  "name": "office-viewer-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Office document viewer for Vue 3 and React, ported from cweijan/vscode-office",
+  "scripts": {
+    "build": "pnpm -r build",
+    "build:core": "pnpm --filter @office-viewer/core build",
+    "build:plugins": "pnpm --filter @office-viewer/core-plugins build",
+    "build:vue": "pnpm --filter @office-viewer/vue build",
+    "build:react": "pnpm --filter @office-viewer/react build",
+    "dev": "pnpm --filter @office-viewer/vue-demo dev",
+    "dev:react": "pnpm --filter @office-viewer/react-demo dev",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  },
+  "packageManager": "pnpm@10.9.0",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "core-js",
+      "es5-ext"
+    ]
+  }
+}

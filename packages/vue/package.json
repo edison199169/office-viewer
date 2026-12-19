@@ -1,0 +1,70 @@
+{
+  "name": "@office-viewer/vue",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Vue 3 components for @office-viewer/core",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./style.css": "./dist/vue.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "vite build && node scripts/build-types.mjs",
+    "typecheck": "vue-tsc -p tsconfig.json --noEmit",
+    "lint": "echo \"vue: no lint configured\""
+  },
+  "dependencies": {
+    "@office-viewer/core": "workspace:*",
+    "@eigenpal/docx-editor-vue": "^1.9.0",
+    "@eigenpal/docx-editor-i18n": "^1.9.0"
+  },
+  "peerDependencies": {
+    "vue": "^3.3.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.3",
+    "vue": "^3.5.13",
+    "vue-tsc": "^2.2.8",
+    "vite": "^6.3.5",
+    "vite-plugin-dts": "^4.5.4"
+  },
+  "license": "MIT",
+  "author": [
+    "Your Name <you@example.com>"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/office-viewer.git",
+    "directory": "packages/vue"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/office-viewer/issues"
+  },
+  "homepage": "https://github.com/your-org/office-viewer#readme",
+  "keywords": [
+    "office",
+    "docx",
+    "xlsx",
+    "pptx",
+    "preview",
+    "viewer",
+    "vue",
+    "vue3",
+    "office-viewer"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

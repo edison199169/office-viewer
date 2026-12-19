@@ -1,0 +1,108 @@
+{
+  "name": "@office-viewer/core",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Framework-agnostic Office document rendering core",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "import": "./dist/types.js"
+    },
+    "./loader": {
+      "types": "./dist/loader.d.ts",
+      "import": "./dist/loader.js"
+    },
+    "./excel": {
+      "types": "./dist/excel/index.d.ts",
+      "import": "./dist/excel/index.js"
+    },
+    "./pptx": {
+      "types": "./dist/pptx/index.d.ts",
+      "import": "./dist/pptx/index.js"
+    },
+    "./docx": {
+      "types": "./dist/docx/index.d.ts",
+      "import": "./dist/docx/index.js"
+    },
+    "./pdf": {
+      "types": "./dist/pdf/index.d.ts",
+      "import": "./dist/pdf/index.js"
+    },
+    "./style.css": "./dist/core.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "vite build && node scripts/build-types.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "echo \"core: no lint configured\""
+  },
+  "dependencies": {
+    "@cweijan/exceljs": "^5.0.3",
+    "@eigenpal/docx-editor-core": "^1.9.0",
+    "@mind-elixir/import-xmind": "^1.0.8",
+    "ag-psd": "^30.1.1",
+    "buffer": "6.0.3",
+    "chart.js": "^4.5.1",
+    "epubjs": "^0.3.93",
+    "heic2any": "^0.0.4",
+    "hls.js": "^1.7.5",
+    "hyparquet": "^1.26.1",
+    "iconv-lite": "^0.6.3",
+    "jszip": "^3.10.1",
+    "libarchive-wasm": "^1.2.0",
+    "libheif-js": "^1.23.7",
+    "marked": "^12.0.2",
+    "mind-elixir": "^5.12.2",
+    "opentype.js": "1.3.4",
+    "pdfjs-dist": "^4.10.38",
+    "pptxviewjs": "^1.2.0",
+    "utif": "^3.1.0",
+    "vditor": "^4.0.1",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "license": "MIT",
+  "author": [
+    "Your Name <you@example.com>"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/office-viewer.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/office-viewer/issues"
+  },
+  "homepage": "https://github.com/your-org/office-viewer#readme",
+  "keywords": [
+    "office",
+    "docx",
+    "xlsx",
+    "pptx",
+    "preview",
+    "viewer",
+    "office-viewer",
+    "x-spreadsheet",
+    "framework-agnostic"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "less": "4.2.0",
+    "vite": "^6.3.5",
+    "vite-plugin-static-copy": "^2.3.0"
+  }
+}

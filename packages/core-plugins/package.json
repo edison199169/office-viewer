@@ -1,0 +1,59 @@
+{
+  "name": "@office-viewer/core-plugins",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Plugin-enabled variant of @office-viewer/core: register custom document types per instance",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "vite build && node scripts/build-types.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "echo \"core-plugins: no lint configured\""
+  },
+  "dependencies": {
+    "@office-viewer/core": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  },
+  "license": "MIT",
+  "author": [
+    "Your Name <you@example.com>"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/office-viewer.git",
+    "directory": "packages/core-plugins"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/office-viewer/issues"
+  },
+  "homepage": "https://github.com/your-org/office-viewer#readme",
+  "keywords": [
+    "office",
+    "docx",
+    "xlsx",
+    "pptx",
+    "preview",
+    "viewer",
+    "plugin"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

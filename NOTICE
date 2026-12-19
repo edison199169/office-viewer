@@ -1,0 +1,31 @@
+Office Viewer
+Copyright (c) 2026 office-viewer contributors
+
+This project is a Vue 3 / React port of the viewer design in cweijan/vscode-office.
+Excel preview modules (parser, spreadsheet glue, index.less, and toolbar icons) are adapted from that repository.
+
+Copyright (c) 2020 Weijan Chen
+https://github.com/cweijan/vscode-office
+Licensed under the MIT License.
+Third-party components keep their own licenses:
+
+- myliang/x-spreadsheet (MIT) — Excel grid engine under packages/core/src/excel/spreadsheet
+- SheetJS Community Edition — workbook parsing
+- @eigenpal/docx-editor — Word editing
+- pptxviewjs — PowerPoint preview
+- mozilla/pdf.js — PDF preview
+- futurepress/epub.js — EPUB preview
+- ag-psd — Photoshop documents
+- mind-elixir and @mind-elixir/import-xmind — XMind editing and import
+- Vanessa219/vditor (MIT) — Markdown WYSIWYG editor
+
+Markdown (Vditor, mode wysiwyg, locale zh_CN) and XMind read/write (mind-elixir plus content.json export) follow cweijan/vscode-office, MIT, Copyright (c) 2020 Weijan Chen. The VS Code host, telemetry, and sponsor chrome were not copied. Word stays on @eigenpal/docx-editor.
+- hyparquet — Parquet
+- opentype.js — font parsing
+- libheif-js — HEIC/HEIF
+- libarchive-wasm — RAR / 7z
+- hls.js — HLS playback
+
+The spreadsheet JavaScript engine files that were restored as UTF-8 were left unchanged.
+index.less and the toolbar SVG icons now follow cweijan/vscode-office so the grid chrome matches that preview.
+Codicon glyphs still use the local fallback stylesheet, because the VS Code codicon font is not shipped here.

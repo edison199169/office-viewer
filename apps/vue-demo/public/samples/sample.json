@@ -1,0 +1,8 @@
+{
+  "name": "office-viewer",
+  "formats": [
+    "docx",
+    "xlsx",
+    "pdf"
+  ]
+}
