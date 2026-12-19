@@ -2,6 +2,26 @@
 
 在浏览器里预览与编辑 Office 文档的组件库。提供框架无关的 `@office-viewer/core`，以及开箱即用的 Vue 3 / React 组件包。
 
+## 安装
+
+npm 发布后：
+
+```bash
+pnpm add @office-viewer/vue vue
+npm i @office-viewer/react react react-dom
+pnpm add @office-viewer/core
+pnpm add @office-viewer/core-plugins
+```
+
+npm 尚未发布时，从 GitHub Release 安装 tarball（`<tag>` / `<version>` 换成实际值，例如 `v0.1.0` / `0.1.0`）：
+
+```bash
+pnpm add https://github.com/edison199169/office-viewer/releases/download/<tag>/office-viewer-vue-<version>.tgz
+npm i https://github.com/edison199169/office-viewer/releases/download/<tag>/office-viewer-react-<version>.tgz
+npm i https://github.com/edison199169/office-viewer/releases/download/<tag>/office-viewer-core-<version>.tgz
+pnpm add https://github.com/edison199169/office-viewer/releases/download/<tag>/office-viewer-core-plugins-<version>.tgz
+```
+
 ---
 
 ## 特性

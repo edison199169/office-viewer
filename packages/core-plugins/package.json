@@ -37,13 +37,13 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-org/office-viewer.git",
+    "url": "git+https://github.com/edison199169/office-viewer.git",
     "directory": "packages/core-plugins"
   },
   "bugs": {
-    "url": "https://github.com/your-org/office-viewer/issues"
+    "url": "https://github.com/edison199169/office-viewer/issues"
   },
-  "homepage": "https://github.com/your-org/office-viewer#readme",
+  "homepage": "https://github.com/edison199169/office-viewer#readme",
   "keywords": [
     "office",
     "docx",
