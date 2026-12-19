@@ -92,8 +92,8 @@ jobs:
 
   # ---------------------------------------------------------------------------
   # 2) pack：产出可供消费方安装的 tarball
-  #    - 复用 verify 的 dist，不再重复 install / build
-  #    - --ignore-scripts 避免误触发 package 脚本
+  #    - 复用 verify 的 dist，不再重复 build
+  #    - 需要 pnpm install，否则 workspace:* 无法改写成真实版本号
   #    - PR 时不跑，只在 push 分支 / tag / workflow_dispatch 时跑
   #    - pnpm pack 会把 workspace:* 改写成真实版本号
   # ---------------------------------------------------------------------------
@@ -113,6 +113,9 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'pnpm'
 
+      - name: Install
+        run: pnpm install --frozen-lockfile --prefer-offline
+
       # 还原 dist：上传时 common ancestor 是 packages/，
       # 下载到 packages/ 后路径正好还原为 packages/core/dist 等
       - uses: actions/download-artifact@v4
@@ -124,10 +127,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p out
-          ( cd packages/core         && pnpm pack --ignore-scripts --pack-destination "$GITHUB_WORKSPACE/out" )
-          ( cd packages/core-plugins && pnpm pack --ignore-scripts --pack-destination "$GITHUB_WORKSPACE/out" )
-          ( cd packages/vue          && pnpm pack --ignore-scripts --pack-destination "$GITHUB_WORKSPACE/out" )
-          ( cd packages/react        && pnpm pack --ignore-scripts --pack-destination "$GITHUB_WORKSPACE/out" )
+          ( cd packages/core         && pnpm pack --pack-destination "$GITHUB_WORKSPACE/out" )
+          ( cd packages/core-plugins && pnpm pack --pack-destination "$GITHUB_WORKSPACE/out" )
+          ( cd packages/vue          && pnpm pack --pack-destination "$GITHUB_WORKSPACE/out" )
+          ( cd packages/react        && pnpm pack --pack-destination "$GITHUB_WORKSPACE/out" )
           ls -l out
 
       - name: Check packed manifests
@@ -139,7 +142,7 @@ jobs:
             manifest="$(tar -xOf "$tarball" package/package.json)"
             echo "$manifest" | grep -q '"private": true' && { echo "$tarball is private"; exit 1; }
             echo "$manifest" | grep -q 'workspace:' && { echo "$tarball still has workspace: protocol"; exit 1; }
-            echo "$manifest" | grep -q '"dist/'
+            echo "$manifest" | grep -q './dist/'
           done
 
       - name: Generate checksums

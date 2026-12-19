@@ -12,7 +12,7 @@
     "build:react": "pnpm --filter @ocean-office-viewer/react build",
     "dev": "pnpm --filter @ocean-office-viewer/vue-demo dev",
     "dev:react": "pnpm --filter @ocean-office-viewer/react-demo dev",
-    "typecheck": "pnpm -r typecheck",
+    "typecheck": "node packages/core/scripts/build-types.mjs && pnpm -r typecheck",
     "lint": "pnpm -r lint"
   },
   "devDependencies": {
