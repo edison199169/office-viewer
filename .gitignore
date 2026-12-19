@@ -16,3 +16,5 @@ coverage/
 *.tgz
 out/
 _restore/
+
+office-viewer.md
