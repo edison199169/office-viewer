@@ -250,7 +250,7 @@ jobs:
           fi
           version="$(node -p "require('./packages/core/package.json').version")"
           # Publish core first so vue / react / core-plugins can resolve it from the registry.
-          npm publish "out/ocean-office-viewer-core-${version}.tgz" --access public
-          npm publish "out/ocean-office-viewer-core-plugins-${version}.tgz" --access public
-          npm publish "out/ocean-office-viewer-vue-${version}.tgz" --access public
-          npm publish "out/ocean-office-viewer-react-${version}.tgz" --access public
+          npm publish "./out/ocean-office-viewer-core-${version}.tgz" --access public
+          npm publish "./out/ocean-office-viewer-core-plugins-${version}.tgz" --access public
+          npm publish "./out/ocean-office-viewer-vue-${version}.tgz" --access public
+          npm publish "./out/ocean-office-viewer-react-${version}.tgz" --access public
